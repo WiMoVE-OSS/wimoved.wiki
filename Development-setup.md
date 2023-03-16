@@ -5,13 +5,11 @@ A possible workflow is to update the code of WiMoVE and use the script `scripts/
 1. The build of hostapd has to support vlans. Check this if you encounter issues with your installation.
 1. Use the sample config in `sample-configs/development/hostapd.conf`.
 1. Replace the placeholder values in the config.
-1. Create a file `/etc/hostapd/hostapd.vlan` with the content:
-
-```text
+1. Create a file `/etc/hostapd/hostapd.vlan` with the content: 
+```
 *   vlan#
 ```
-
-1. Restart hostapd.
+5. Restart hostapd.
 
 ### Build WiMoVE yourself
 
