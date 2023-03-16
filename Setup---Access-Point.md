@@ -10,12 +10,12 @@
 
 ## FRR
 
-This guide assumes the access point is running OpenWRT and the WiMoVE package has been installed.
-
 1. Install `frr` via `opkg update && opkg install frr-bgpd frr-zebra frr-watchfrr frr-vtysh`
 1. Copy `sample-configs/access-points/daemons` and `sample-configs/access-points/frr.conf` to the directory `/etc/frr/`.
-1. Replace placeholder values in sample configs with actual values.
+1. Replace placeholder values in sample configs with actual values. Placeholder values are marked with `<>`.
 1. Restart `frr` by running `service frr restart`
+
+You can check the configuration of FRR with the `vtysh` command. This command provides a stateful shell to manipulate FRR. More detailed documentation about vtysh can be found [here](https://docs.frrouting.org/en/latest/vtysh.html)
 
 ## Hostapd
 
@@ -34,6 +34,8 @@ The hostapd config will be generated for you from `/etc/config/wireless`.
 *   vlan#
 ```
 5. Restart the access point
+
+When connecting to the Wi-Fi network you just created, you should see that an interface with the name `vlan*` gets created where * is an arbitrary number. The interface should disappear, after the station disconnects. You can check the existing interfaces with `ip l`. If you do not see the interfaces, recheck that you followed the guide exactly.
 
 ## Configure WiMoVE
 
