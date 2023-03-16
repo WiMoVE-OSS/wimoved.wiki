@@ -1,4 +1,4 @@
-A possible workflow is to update the code of WiMoVE and use the build it with `scripts/build_openwrt.sh` and install the package on an access point. This can be pretty time consuming for many small changes. After following this guide, you can compile WiMoVE directly for your host system. Currently compiling hostapd for your host system is only possible on Linux.
+A possible workflow is to update the code of WiMoVE and use the script `scripts/build_openwrt.sh` to build it. Install the resultig package on an access point. This can be pretty time consuming for many small changes. After following this guide, you can compile WiMoVE directly for your host system. Currently compiling hostapd for your host system is only possible on Linux.
 
 ### Setup hostapd
 
@@ -15,12 +15,12 @@ A possible workflow is to update the code of WiMoVE and use the build it with `s
 
 ### Build WiMoVE yourself
 
-1. Clone the repo onto your computer
+1. Clone the repo.
 1. Install `libnl`, `libnl-route` [Repo](https://github.com/thom311/libnl) and `prometheus-cpp` [Repo](https://github.com/jupp0r/prometheus-cpp). The best installation method for those dependencies depends on your platform. For many platforms packages for `libnl` and `libnl-route` might be provided. `prometheus-cpp` has to be built according to the README.
 1. Build the project by running `cmake .` followed by `make -j$(nproc)`.
-1. You now have the WiMoVE binary for your architecture
+1. You now have the WiMoVE binary for your architecture.
 
-This binary probably won't work on your access point because it has a different architecture.You have to use cross compiling to get a compatible binary.
+This binary probably won't work on your access point because it has a different architecture. You have to use cross compiling to get a compatible binary.
 
 ### Formatting
 
