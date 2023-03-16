@@ -19,6 +19,11 @@ The gateway is responsible for forwarding the internet traffic. We use an Ubuntu
 
 An alternative approach to using this script is using `netplan`. An advantage is that the interfaces will be created at boot. A sample netplan configuration can be found in `sample-configs/gateway/netplan.config`.
 
+#### Enable IP forwarding
+
+1. Execute `sudo sysctl -w net.ipv4.ip_forward=1` to allow IPv4 forwarding.
+1. Execute `sudo sysctl -w net.ipv6.conf.all.forwarding=1` to allow IPv6 forwarding.
+
 #### NFtables
 
 1. Install `nftables`
