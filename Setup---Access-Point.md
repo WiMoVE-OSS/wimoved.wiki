@@ -1,11 +1,11 @@
 ## Installing WiMoVE
 
 1. Find out what architecture your access point is by looking it up on the OpenWRT wiki.
-1. Download the package for the matching architecture for your access point. You find the package in the artifacts of the build pipeline.
+1. Download the package for the matching architecture for your access point. You find the package in the artifacts of the build pipeline or you can cross-compile it yourself.
 1. Verify that you have ssh connectivity to the access point. [OpenWRT guide for ssh](https://openwrt.org/docs/guide-quick-start/sshadministration)
 1. Copy the package via SCP from your computer to the access point `scp -O <Path to WiMoVE on your machine> <access-point>`
-1. Log-In via ssh on to your access point.
-1. Install the package on your access point `opkg update && opkg install <Path to WiMoVE>`. An internet connection is required for this step in order to fetch dependencies.
+1. Login via ssh on to your access point.
+1. Install the package on your access point via `opkg update && opkg install <Path to WiMoVE>`. An internet connection is required for this step in order to fetch dependencies.
 1. Run `wimove`. You should see an error message, which shows that wimove is successfully installed.
 
 ## FRR
@@ -22,7 +22,7 @@ You can check the configuration of FRR with the `vtysh` command. This command pr
 The hostapd config will be generated for you from `/etc/config/wireless`.
 
 1. It is important that the full version of hostapd is installed. The default package for hostapd does *not* work with our software. The correct package is named `hostapd`
-1. Configure a Wi-Fi network with `WPA-PSK` security via the web interface.
+1. Configure a Wi-Fi network for the access point with `WPA-PSK` security via the web interface.
 1. The file `/etc/config/wireless` should now contain a `wifi-iface` section. The following options are required in this section. 
 ```text
     option isolate '1'
